@@ -67,6 +67,10 @@
   // Into a player: hide. (Not on every pointerout with no target, which also fires when the page swaps content under a
   // still pointer and would flash the system cursor.)
   addEventListener('pointerout', e => { if (inFrame(e.relatedTarget)) hide(); }, { passive: true });
+  // A click that wobbles even a few pixels starts the browser dragging the link or picture under it: the system
+  // cursor shows on top of the dot, the dot freezes, and the click is lost. Nothing on the site is meant to be
+  // dragged, so links and pictures aren't.
+  addEventListener('dragstart', e => { if (e.target.closest?.('a, img') || e.target.tagName === 'IMG') e.preventDefault(); }, true);
   addEventListener('pointerdown', () => dot.classList.add('down'));
   addEventListener('pointerup', () => dot.classList.remove('down'));
   // The page can move under a still pointer (scrolling, or a project opening at the top), so re-read what's beneath it.
