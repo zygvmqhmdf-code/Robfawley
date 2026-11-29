@@ -13,7 +13,9 @@
 - Education: Goldsmiths, University of London, BA (Hons) Design, First Class Honours (2023–2026); Northumbria University, Design Foundation Year (2022–2023)
 - Experience: software designer, SafeSteps Tech (2025); editorial intern, Disegno (2025); student researcher, Microsoft (2025); co-founder, FOMA design studio and research lab (2026)
 - Work covered on this site: brand identity, publication design, event and campaign promotion (print and social), website design, UX and product design, design research, film, custom software, writing
-- Software: Photoshop, InDesign, Illustrator, Premiere Pro, Canva, Figma, PowerPoint, Microsoft 365, Claude Code
+- Software: Photoshop, InDesign, Illustrator, Premiere Pro, Figma, PowerPoint, Microsoft 365, Claude Code
+- Making: welding, woodwork, camera and video, audio, print and binding
+- Also: writing, presentation, teamwork, leadership, communication
 - Full CV, as a readable web page: https://robfawley.com/cv (PDF: https://robfawley.com/Fawley_Rob_CV.pdf)
 
 ## How this site is built
