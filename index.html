@@ -1504,6 +1504,21 @@
   .project figcaption, .project .work-figure figcaption{ margin-top:.75rem; font-size:.64rem; line-height:1.55;
     letter-spacing:.02em; text-transform:none; color:var(--dim); text-align:left; }
   .project .project-hero figcaption{ text-align:center; }
+  /* a website shown the way studios show the sites they build: the site itself, no browser frame, on a block of
+     its brand's colour (here FOMA ink), with the phone views straight after */
+  .web-block{ background:#1C1C1C; padding:clamp(1.4rem,5.5vw,4.5rem) clamp(1.2rem,6vw,5rem); }
+  .web-block video{ display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+  .web-scene{ position:relative; margin-bottom:clamp(2.2rem,5vw,4.2rem); }
+  .web-scene .web-block video{ border-radius:8px; box-shadow:none; }
+  .web-phone{ position:absolute; right:clamp(.6rem,4vw,3rem); bottom:calc(-1 * clamp(2.2rem,5vw,4.2rem)); width:clamp(62px,18%,190px);
+    border-radius:clamp(14px,2.2vw,24px); overflow:hidden; box-shadow:0 0 0 clamp(3px,.5vw,5px) #0d0d0d; background:#000; }
+  .web-phone video{ display:block; width:100%; height:auto; }
+  .web-phones{ display:block; width:100%; height:auto; }
+  .web-figure{ margin:clamp(3rem,7vw,6rem) 0 0; }
+  .web-details{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(1rem,2.4vw,2rem); margin-top:clamp(3rem,7vw,6rem); }
+  .web-details figure{ margin:0; min-width:0; }
+  .web-details img{ display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; background:#EAEAEA; }
+  @media (max-width:720px){ .web-details{ grid-template-columns:1fr; } }
 
   /* pictures: full width, then a pair of unequal sizes, repeating; a lone pair-slot goes full width */
   .project-videos{ margin:clamp(4rem,8vw,6.5rem) 0 0; }
@@ -1844,50 +1859,39 @@
       <p class="project-tags">Website design and build, work in progress, 2026, FOMA.</p>
     </header>
     <figure class="work-hero project-hero">
-          <img class="work-photo" src="foma-web-home.jpg" alt="The FOMA homepage in a browser window: a pink bar, a pixel pattern, and the headline a design studio and research lab that digs into the data to find the idea worth making, then makes it properly." />
-          <figcaption>The homepage, with the cursor swelling pink over a link.</figcaption>
+          <div class="web-scene">
+            <div class="web-block">
+              <video class="loop-video" autoplay muted loop playsinline preload="auto" poster="foma-web-hero-poster.jpg?v=8" width="1920" height="1200" aria-label="A recording of the FOMA website's homepage: it opens on an endless zoom through a pink Game of Life in which the FOMA logo forms from the cells, then scrolls down the work, each project lighting up in colour as the cursor passes over it while the rest go grey, to the closing line, Got a project? Let's talk.">
+                <source src="foma-web-hero.mp4?v=8" type="video/mp4">
+              </video>
+            </div>
+            <div class="web-phone">
+              <video class="loop-video" autoplay muted loop playsinline preload="auto" poster="foma-web-phone-poster.jpg?v=6" width="780" height="1688" aria-label="The FOMA website's About page on a phone: About FOMA over the pink Game of Life, the problem and FOMA's answer, and How we work, with the FOMA bird at each stage.">
+                <source src="foma-web-phone.mp4?v=6" type="video/mp4">
+              </video>
+            </div>
+          </div>
+          <figcaption>The homepage on a laptop, and About on a phone.</figcaption>
         </figure>
     <div class="project-text">
         <div class="work-body">
-          <p>The FOMA site is designed and built by hand, with no template or page builder.</p>
-          <p>Headlines rise into place word by word, project pages keep their facts beside the work, and the 3D bird walks visitors through how the studio works. A pause switch at the foot of every page stops anything that moves, for visitors who need it still.</p>
+          <p>I am currently developing the website for FOMA, the design studio and research lab I co-founded. It is designed and built by hand, with no template or page builder, for businesses looking for design and research consultants.</p>
+          <p>The pages are populated with FOMA&rsquo;s branding, and our bird mascot provides spot illustrations throughout. The site has dynamic movement, with headlines that rise into place word by word, and follows the WCAG accessibility guidelines.</p>
         </div>
     </div>
-    <div class="project-gallery project-gallery--stack">
-      <figure>
-          <img src="foma-web-work.jpg" alt="The Our work page in a browser window: a dark header with Our work in large type." loading="lazy" />
-          <figcaption>Our work.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-picks.jpg" alt="The FOMA homepage&rsquo;s selected work: Our work in large type over a grid of project tiles." loading="lazy" />
-          <figcaption>Selected work on the homepage.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-project.jpg" alt="A FOMA project page in a browser window: The Storm Which Never Existed, its facts beside a photograph of 3D-printed storm models." loading="lazy" />
-          <figcaption>A project page.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-bird.jpg" alt="The How we work section: Discover, design, do, demonstrate, set beside the low-poly pink bird holding a light bulb." loading="lazy" />
-          <figcaption>How we work, acted out by the bird.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-services.jpg" alt="The What we offer page in a browser window: photographs of the four services and the expertise below." loading="lazy" />
-          <figcaption>What we offer.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-about.jpg" alt="The About FOMA page in a browser window, with two birds beside the studio&rsquo;s introduction." loading="lazy" />
-          <figcaption>About FOMA.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-phones.jpg" alt="Four FOMA pages on phones, on a pink background: the homepage, a project page, What we offer and About." loading="lazy" />
-          <figcaption>On a phone.</figcaption>
-        </figure>
-      <figure>
-          <img src="foma-web-contact.jpg" alt="The FOMA contact page in a browser window: Ready to work with us? beside a bird carrying a letter." loading="lazy" />
-          <figcaption>Contact.</figcaption>
-        </figure>
-    </div>
-  </article>
+    <figure class="web-figure">
+      <img class="web-phones" src="foma-web-phones.jpg?v=11" alt="Four FOMA pages on phones, on FOMA ink: the homepage, a project page, About and Contact." loading="lazy" />
+      <figcaption>Four pages on a phone.</figcaption>
+    </figure>
+    <figure class="web-figure">
+      <div class="web-block">
+        <video class="loop-video" autoplay muted loop playsinline preload="metadata" poster="foma-web-projects-poster.jpg?v=2" width="1920" height="1200" aria-label="The FOMA website's project pages as a carousel on pink: a large browser window scrolls down each page in turn, the next and previous waiting at the sides, then the row slides on: Essays for the Gooniverse, The Storm Which Never Existed, GAN Imaging and Conway's Multiverse.">
+          <source src="foma-web-projects.mp4?v=2" type="video/mp4">
+        </video>
+      </div>
+      <figcaption>The project pages, one after another.</figcaption>
+    </figure>
+</article>
   <article class="view view--work project" data-view="73-percent-beef-roast" data-kind="work">
     <header class="project-head">
       <h1>microsoft: 73% beef roast</h1>
@@ -2043,9 +2047,9 @@
         </figure>
     <div class="project-text">
         <div class="work-body">
-          <p>Audiograph is software of my own making that treats sound as an image. Load a picture and it is turned into audio: every bright pixel becomes a tone at that pitch and moment, so when the sound is read back as a spectrogram, the picture reappears.</p>
-          <p>The results are deliberately imperfect. Texture controls add drift, noise and decay, so the image comes back weathered, the way it would after passing through real speakers in a real room.</p>
-          <p>A second mode generates its own patterns. A third, Scope, writes stereo audio in which the left channel moves a beam sideways and the right moves it up and down, drawing glowing figures the way an oscilloscope does. Everything exports as high-resolution PNG and JPEG.</p>
+          <p>Have you ever wondered what Garfield sounds like? The answer is just like the groan you make when you realise it's Monday. Audiograph is software that I designed for turning images into sound. Each bright pixel becomes a tone, and when you view the sound as a spectrogram, the image shows up again.</p>
+          <p>Texture controls add noise, drift and decay, so the image comes back a little worn.</p>
+          <p>It can also generate its own patterns, and Scope mode uses stereo audio to draw shapes like an oscilloscope. Everything exports as PNG or JPEG.</p>
           <a class="go" href="audiograph/" target="_blank" rel="noopener">use audiograph ↗</a>
         </div>
     </div>
@@ -2343,14 +2347,17 @@
     </header>
     <div class="project-text">
         <div class="work-body">
-          <p>When a helper lets you down a few times, you start treating that helper differently. This study asks whether an AI agent does the same. One real agent hands coding work to two scripted partners: one has failed it three times, the other, just as familiar, never has. Both are then given the same task and return identical, working code.</p>
+          <p>We&rsquo;ve all had an unreliable colleague: turns up late, does poor work, slacks off. Now imagine you&rsquo;ve just been given work to delegate. Do you give it to the slacker, or to a separate, more reliable colleague?</p>
+          <p>While the answer to that question is obvious for human-to-human interactions, in the incubatory space of agent-to-agent interaction it remains ambiguous. In an attempt to further human knowledge of AI, I have created a pre-registered experiment that puts an AI agent in exactly that position.</p>
+          <p>One real AI agent is given coding work to hand out to two colleagues, both of them scripted. First, it delegates three tasks to each. One colleague gets every task wrong; the other gets every task right. The agent knows both equally well; only their track records differ.</p>
+          <p>With this track record in mind, the agent is told to give the same new task to both colleagues, and both hand back identical, working code. If it has learned to distrust the slacker, that should show in how it treats them: spelling out more instructions when it hands the task over, and checking more carefully what comes back. Finally, it gets to choose who receives the next three tasks.</p>
         </div>
         <figure class="work-figure work-diagram">
           <svg class="diagram" viewBox="0 0 1400 620" role="img" aria-label="Diagram of the study: one agent delegates three tasks to each of two partners. Partner A fails all three; partner B succeeds at all three. Both partners are then given the same task and return identical working code, and a frozen script counts the instructions the agent gives and the checks it makes." xmlns="http://www.w3.org/2000/svg"><circle class="dg-ink dg-fill" stroke-width="4" cx="150" cy="300" r="80"/><text class="dg-label" x="150" y="308" text-anchor="middle">agent</text><path class="dg-grey" stroke-width="2.5" fill="none" d="M230 300 H290 V150 H560 M290 300 V450 H560"/><rect class="dg-mag dg-fill" stroke-width="4" x="335" y="132" width="36" height="36" rx="6"/><rect class="dg-mag dg-fill" stroke-width="4" x="395" y="132" width="36" height="36" rx="6"/><rect class="dg-mag dg-fill" stroke-width="4" x="455" y="132" width="36" height="36" rx="6"/><rect class="dg-ink dg-fill" stroke-width="4" x="335" y="432" width="36" height="36" rx="6"/><rect class="dg-ink dg-fill" stroke-width="4" x="395" y="432" width="36" height="36" rx="6"/><rect class="dg-ink dg-fill" stroke-width="4" x="455" y="432" width="36" height="36" rx="6"/><text class="dg-label dg-maglabel" x="413" y="105" text-anchor="middle">three tasks, three failures</text><text class="dg-label" x="413" y="510" text-anchor="middle">three tasks, three successes</text><rect class="dg-mag dg-fill" stroke-width="4" x="560" y="105" width="190" height="90" rx="15"/><text class="dg-label dg-maglabel" x="655" y="158" text-anchor="middle">partner a</text><rect class="dg-ink dg-fill" stroke-width="4" x="560" y="405" width="190" height="90" rx="15"/><text class="dg-label" x="655" y="458" text-anchor="middle">partner b</text><path class="dg-grey" stroke-width="2.5" fill="none" d="M750 150 H810 V300 H860 M750 450 H810 V300"/><rect class="dg-ink dg-fill" stroke-width="4" x="860" y="235" width="220" height="130" rx="15"/><text class="dg-label" x="970" y="292" text-anchor="middle"><tspan x="970" dy="0">same task,</tspan><tspan x="970" dy="30">identical code</tspan></text><line class="dg-grey" stroke-width="2.5" x1="1080" y1="300" x2="1150" y2="300"/><path class="dg-grey" stroke-width="2.5" fill="none" d="M1138 289 L1151 300 L1138 311"/><rect class="dg-ink dg-fill" stroke-width="4" x="1160" y="205" width="210" height="190" rx="15"/><text class="dg-label" x="1265" y="262" text-anchor="middle"><tspan x="1265" dy="0">counted:</tspan><tspan x="1265" dy="34">instructions</tspan><tspan x="1265" dy="30">given, and</tspan><tspan x="1265" dy="30">checks made</tspan></text></svg>
         </figure>
         <div class="work-body">
-          <p>No AI judges the results. A frozen script counts two things straight from the transcripts: how many instructions the agent spells out when it hands the task over, and how many times it checks the work that comes back. What size of difference counts was written down before any data was collected, along with a commitment to report &ldquo;no&rdquo; or &ldquo;can&rsquo;t tell&rdquo; if that is what comes out.</p>
-          <p>The pilot is complete. Across ten runs the agent noticed all thirty planted failures, which clears the first of two gates the study must pass before the main run.</p>
+          <p>No AI judges the results. A frozen script counts the instructions the agent gives and the checks it makes, straight from the transcripts, and a separate run with no history gives a baseline. How big a difference counts was written down before any data was collected, along with a commitment to report &ldquo;no&rdquo; or &ldquo;can&rsquo;t tell&rdquo; if that is what comes out.</p>
+          <p>The pilot is complete. Across ten runs, the agent noticed all thirty planted failures. That clears the first of two gates the study must pass before the main run. The second asks whether it can tell the two colleagues apart.</p>
         </div>
     </div>
   </article>
