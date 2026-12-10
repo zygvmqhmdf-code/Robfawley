@@ -40,11 +40,12 @@
   // An embedded player (YouTube) is a separate page: inside it this page hears no movement, so the dot would freeze
   // at its edge. Over an iframe the dot steps aside and the player's own pointer takes over.
   const inFrame = el => !!el && el.tagName === 'IFRAME';
-  // a film full screen, or filling the window, sits on black
+  // a film full screen, or filling the window, sits on black; so do the software tools and the black welcome of a
+  // tailored page, which mark themselves (or the dark part of themselves) data-cursor="light"
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
-  const onDark = () => !!fsEl() || root.classList.contains('film-theatre');
+  const onDark = el => !!fsEl() || root.classList.contains('film-theatre') || !!el?.closest?.('[data-cursor="light"]');
   const update = el => {
-    dot.classList.toggle('on-dark', onDark());
+    dot.classList.toggle('on-dark', onDark(el));
     if (inFrame(el)) { hide(); return; }
     root.classList.add('rf-cursor');
     dot.classList.add('shown');

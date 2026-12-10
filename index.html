@@ -11,6 +11,9 @@
 <meta name="author" content="rob fawley" />
 <meta name="theme-color" content="#FCFCFA" />
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml" />
+<!-- a tailored page (robfawley.com/<company>) opens its projects here in a frame, as /?picks=a,b,c#a:
+     only the picked projects, no header or index. Set before the styles load so nothing flashes. -->
+<script>if(new URLSearchParams(location.search).get('picks')) document.documentElement.classList.add('picks');</script>
 <link rel="canonical" href="https://robfawley.com/" />
 <!-- for machine readers: who made this (the CV as a web page) and a plain-text guide to the whole site -->
 <link rel="author" href="https://robfawley.com/cv" title="Rob Fawley, CV" />
@@ -763,7 +766,7 @@
           "item": {
             "@type": "CreativeWork",
             "@id": "https://robfawley.com/#intelligence-vault",
-            "name": "intelligence vault",
+            "name": "essays for the gooniverse: intelligence vault",
             "url": "https://robfawley.com/#intelligence-vault",
             "genre": "Custom software, data analysis",
             "dateCreated": "2026",
@@ -1171,6 +1174,16 @@
 
   /* RIGHT — the content panel. views swap with a short fade. */
   .panel-col{ min-width:0; }
+  /* picks mode (see the note in the head): just the project and its ← → arrows. The header row
+     keeps only "back to projects", top left, which takes the visitor back to the tailored page's list. */
+  html.picks .sheet > header{ justify-content:flex-start; }
+  .picks-next{ display:block; width:fit-content; margin:clamp(4rem,8vw,6rem) auto 0; font-size:.8rem; color:var(--soft); transition:color .2s; }
+  .picks-next:hover, .picks-next:focus-visible{ color:var(--ink); }
+  html.picks .sheet > header nav .picks-close{ text-transform:none; letter-spacing:0; font-size:.8rem; }
+  html.picks .sheet > header .name{ display:none; }
+  html.picks .sheet > header nav button:not(.picks-close){ display:none; }
+  html.picks .index-col, html.picks .colophon-mini, html.picks #dancer{ display:none; }
+  html.picks .layout{ grid-template-columns:1fr; }
   /* dancing guy: only while the panel is empty (home) */
   #dancer{ display:none; }
   #panel:empty + #dancer{
@@ -1628,7 +1641,7 @@
           <a href="#digital-terraforming" data-target="digital-terraforming" data-swatch="s2"><span class="t glitch">digital terraforming</span><span class="y">2026</span></a>
           <a href="#deep-fried-cinema" data-target="deep-fried-cinema" data-swatch="s6"><span class="t glitch">deep fried cinema</span><span class="y">2026</span></a>
           <a href="#essays-for-the-gooniverse" data-target="essays-for-the-gooniverse" data-swatch="s2"><span class="t glitch">essays for the gooniverse</span><span class="y">2026</span></a>
-          <a href="#intelligence-vault" data-target="intelligence-vault" data-swatch="s4"><span class="t glitch">intelligence vault</span><span class="y">2026</span></a>
+          <a href="#intelligence-vault" data-target="intelligence-vault" data-swatch="s4"><span class="t glitch">essays for the gooniverse: intelligence vault</span><span class="y">2026</span></a>
           <a href="#sam" data-target="sam" data-swatch="s3"><span class="t glitch">sam and the technologically driven epistemic hyper-fragmentation</span><span class="y">2026</span></a>
           <a href="#bony-meat-sticks" data-target="bony-meat-sticks" data-swatch="s1"><span class="t glitch">bony meat sticks swiping on my 9:16</span><span class="y">2026</span></a>
           <a href="#safesteps" data-target="safesteps" data-swatch="s4"><span class="t glitch">safesteps</span><span class="y">2025</span></a>
@@ -2248,7 +2261,7 @@
   </article>
   <article class="view view--work project" data-view="intelligence-vault" data-kind="work">
     <header class="project-head">
-      <h1>intelligence vault</h1>
+      <h1>essays for the gooniverse: intelligence vault</h1>
       <p class="project-summary">A scraper I built to find out what makes short-form video work.</p>
       <p class="project-tags">Custom software, data analysis, 2026.</p>
     </header>
@@ -2428,8 +2441,11 @@
 
     // ordered lists (the index is the source of truth); works and texts each cycle within their own group
     const ids = sel => Array.from(document.querySelectorAll(sel)).map(a => a.dataset.target);
-    const workIds = ids('#works .index a');
-    const textIds = ids('#texts .index a');
+    // picks mode: the tailored page's chosen projects, in its order, are the only ones the arrows cycle through
+    const picks = (new URLSearchParams(location.search).get('picks') || '').split(',').filter(Boolean);
+    const allWorkIds = ids('#works .index a');
+    const workIds = picks.length ? picks.filter(id => allWorkIds.includes(id)) : allWorkIds;
+    const textIds = picks.length ? [] : ids('#texts .index a');
     const titleOf = {};
     Array.from(document.querySelectorAll('.index a')).forEach(a => { titleOf[a.dataset.target] = a.querySelector('.t').textContent.trim(); });
     const groupOf = id => workIds.includes(id) ? workIds : (textIds.includes(id) ? textIds : null);
@@ -2460,6 +2476,8 @@
       // works end like a FOMA project page: the next project in large type behind a
       // magenta rule, then a quiet previous / index / next row
       if(g === workIds){
+        // picks mode: a plain "next project" to the next picked project, and nothing else
+        if(picks.length) return '<a class="picks-next" data-target="'+next+'" href="#'+next+'" aria-label="next project: '+esc(titleOf[next] || next)+'">next project</a>';
         const a = (wid, rel, txt) => '<a data-target="'+wid+'" href="#'+wid+'" rel="'+rel+'">'+txt+'</a>';
         return '<a class="project-next" data-target="'+next+'" href="#'+next+'">'
           + '<span class="project-next-label"><span class="rule" aria-hidden="true"></span>next project</span>'
@@ -2584,6 +2602,8 @@
       setHash(id); show(id, true, true); maybeScroll();
     }
     function goHome(){
+      // in picks mode "home" is the tailored page's list: ask it to close the frame
+      if(picks.length){ try{ parent.postMessage('picks:close', location.origin); }catch(e){} return; }
       if(currentId === null) return;
       setHash(''); clearPanel();
     }
@@ -2635,11 +2655,23 @@
         trials:'material-trials', thatcher:'slopitecture', essay1:'the-rhythm-of-the-meal', essay2:'a-chair-from-the-steppe' };
       const was = location.hash.slice(1);
       if(Object.prototype.hasOwnProperty.call(moved, was)) history.replaceState(null, '', '#' + moved[was]);
-      const id = topLevel ? location.hash.slice(1) : '';
+      const id = (topLevel || picks.length) ? location.hash.slice(1) : '';
       if(viewEl(id)){ show(id, animate, false); if(animate) maybeScroll(); } else { clearPanel(); }
     }
     window.addEventListener('popstate', ()=> route(true));
     route(false);
+    // picks mode: the tailored page asks for a project by message when the frame is already open
+    if(picks.length){
+      const nav = document.querySelector('.sheet > header nav');
+      if(nav){
+        nav.insertAdjacentHTML('beforeend', '<button type="button" class="picks-close">back to projects</button>');
+        nav.querySelector('.picks-close').addEventListener('click', goHome);
+      }
+      window.addEventListener('message', e => {
+        if(e.origin !== location.origin || !e.data || !e.data.picksOpen) return;
+        if(e.data.picksOpen === currentId) maybeScroll(); else navigate(e.data.picksOpen);
+      });
+    }
   })();
 
   /* ---- the dancing guy (home only) ---- */
@@ -2875,6 +2907,6 @@
     });
   })();
 </script>
-<script src="cursor.js?v=8" defer></script>
+<script src="cursor.js?v=9" defer></script>
 </body>
 </html>
