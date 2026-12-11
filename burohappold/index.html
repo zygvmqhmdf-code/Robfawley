@@ -47,9 +47,13 @@
     font-size:calc(var(--b) * 8); line-height:calc(var(--b) * 9);
   }
   /* the second line hangs from column 7: the other side, still on the grid */
+  .welcome{ container-type:inline-size; }
   .welcome .sub{
     grid-column:7 / -1; margin:calc(var(--b) * 4) 0 0; font-weight:400; letter-spacing:-.01em;
-    font-size:calc(var(--b) * 2); line-height:calc(var(--b) * 3); min-height:calc(var(--b) * 3);
+    /* bigger on mid-sized screens, but it stops growing at 28px so it doesn't swell on the widest, and never so big
+       that it wraps in its half of the grid (the line is about 20em long: the last term keeps it to one line) */
+    font-size:min(calc(var(--b) * 3), 28px, calc((50cqw - var(--b) * 1.5) / 21));
+    line-height:min(calc(var(--b) * 4), 36px); min-height:min(calc(var(--b) * 4), 36px);
   }
 
   /* the picked work sits centred in the middle of the screen, with "see more" centred at the foot */
