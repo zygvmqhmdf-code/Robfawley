@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!-- tailored pages stay out of search engines -->
+<meta name="robots" content="noindex, nofollow" />
+<title>rob fawley</title>
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@200;300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<!-- EDIT: the company's own typeface, used wherever their name appears.
+     1. Load it: a Google Fonts link like the one above, or an @font-face for a font file you put in this folder
+        (only one you're licensed to use; otherwise pick the closest free match).
+     2. Name it in --their-font below. Georgia is just a stand-in so the effect shows in the template. -->
+<!-- Buro Happold's name is set as their own logo (the wordmark between two lime lines, drawn from burohappold.com),
+     so no separate typeface is needed -->
+<script>document.documentElement.classList.add('js'); document.documentElement.dataset.cursor = 'light';</script>
+<style>
+  html, body{ margin:0; min-height:100%; }
+  /* the page is black while the welcome is on screen; once the projects reach the middle of the screen the
+     whole page fades to white over 1.2 seconds, and back to black if the reader scrolls up again
+     (as Lab and Studio did on the FOMA site's Our work page) */
+  body{ background:#000; color:#fff; transition:background-color 1.2s ease, color 1.2s ease; }
+  html.light body{ background:#fff; color:#16150F; }
+  body{ font-family:"Geist", "Helvetica Neue", Helvetica, Arial, sans-serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+
+  /* Swiss grid: 12 columns, margins and gutters in whole baseline units,
+     every size and gap a multiple of the baseline (--b), all text flush left */
+  :root{
+    --b: clamp(4px, .75vw, 12px);          /* baseline unit */
+    --gutter: calc(var(--b) * 3);
+    --margin: calc(var(--b) * 8);
+  }
+  /* every height on the page is snapped to whole baseline units too, so each section starts on the grid
+     (round() where the browser has it; plain screen heights otherwise) */
+  .welcome, .work{ min-height:100svh; min-height:round(up, 100svh, var(--b)); box-sizing:border-box; }
+
+  .welcome{
+    padding:0 var(--margin);
+    display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter);
+    align-content:center;
+  }
+  .welcome h1{
+    grid-column:1 / -1; margin:0; font-weight:400; letter-spacing:-.03em;
+    font-size:calc(var(--b) * 8); line-height:calc(var(--b) * 9);
+  }
+  /* the second line hangs from column 7: the other side, still on the grid */
+  .welcome .sub{
+    grid-column:7 / -1; margin:calc(var(--b) * 4) 0 0; font-weight:400; letter-spacing:-.01em;
+    font-size:calc(var(--b) * 2); line-height:calc(var(--b) * 3); min-height:calc(var(--b) * 3);
+  }
+
+  /* the picked work sits centred in the middle of the screen, with "see more" centred at the foot */
+  .work{
+    padding:calc(var(--b) * 4) var(--margin);
+    display:grid; grid-template-columns:repeat(12, minmax(0, 1fr)); column-gap:var(--gutter);
+    grid-template-rows:1fr auto 1fr;
+  }
+  .picks{
+    grid-column:1 / -1; grid-row:2; margin:0; padding:0; list-style:none; text-align:center;
+    font-size:calc(var(--b) * 3); line-height:calc(var(--b) * 4); letter-spacing:-.01em;
+  }
+  .picks a{ color:inherit; text-decoration:none; }
+  /* pointing at a project dims the rest, so it's clear which one you're on (keyboard focus does the same) */
+  .picks a{ transition:opacity .2s ease; }
+  @media (hover:hover){ .picks:has(a:hover) a:not(:hover){ opacity:.3; } }
+  .picks:has(a:focus-visible) a:not(:focus-visible){ opacity:.3; }
+  .more{
+    grid-column:1 / -1; grid-row:3; align-self:end; margin:0; text-align:center;
+    color:#9A998F; transition:color 1.2s ease;
+    font-size:min(calc(var(--b) * 2), 12px); line-height:min(calc(var(--b) * 3), 18px);   /* never bigger than on a mid-sized screen */
+  }
+  html.light .more{ color:#56554E; }
+  .more a{ color:inherit; text-decoration-thickness:1px; text-underline-offset:.2em; }
+
+  @media (max-width: 700px){
+    /* small screens: the heading keeps its phone size, the sub line moves to column 5, and the smaller text steps up a size to stay readable */
+    .welcome h1{ font-size:calc(var(--b) * 12); line-height:calc(var(--b) * 13); }
+    .welcome .sub{ grid-column:5 / -1; font-size:calc(var(--b) * 4); line-height:calc(var(--b) * 5); min-height:calc(var(--b) * 5); }
+    .picks{ font-size:calc(var(--b) * 5); line-height:calc(var(--b) * 7); }
+    .more{ font-size:12px; line-height:16px; }
+  }
+  /* a picked project opens over the page, in a frame of the main site limited to these picks */
+  .viewer{ position:fixed; inset:0; z-index:10; background:#fff; }
+  .viewer[hidden]{ display:none; }
+  .viewer iframe{ display:block; width:100%; height:100%; border:0; }
+  .viewing{ overflow:hidden; }
+  /* the company's name, in their typeface (set in the head) */
+  .their{ font-family:var(--their-font); }
+  /* their logo, sized so its capitals match the height of the capitals around it. Its full width is held from the
+     start (so it never jumps to a new line mid-typing). It types exactly like the words, same rhythm: each
+     keystroke adds a whole letter and extends the lines to match (--w is how far the typing has reached, in the
+     logo's own units), and the caret follows the last letter. Monotone: everything is in the text colour */
+  .logo{ --u:calc(1em / 25.7); --w:230.4; display:inline-block; position:relative;
+         width:calc(230.4 * var(--u)); height:calc(51 * var(--u)); vertical-align:calc(-15.8 * var(--u)); }
+  /* when the logo drops onto its own line (phones, narrow windows), a little more air between it and "Welcome," */
+  .logo.own-line{ margin-top:calc(10 * var(--u)); }
+  /* on a narrow screen the logo shrinks to fit the line, with room left for the full stop after it */
+  @supports (width:1cqw){
+    .welcome h1{ container-type:inline-size; }
+    .logo{ --u:min(calc(1em / 25.7), calc((100cqw - .45em) / 230.4)); }
+  }
+  .logo svg{ display:block; width:100%; height:100%; overflow:visible; }
+  .logo .rules path{ transform-box:fill-box; transform-origin:left center;
+                     transform:scaleX(max(0, calc((min(var(--w), 228.1) - 3.4) / 224.7))); }
+  .logo .caret{ position:absolute; margin:0; left:calc(var(--w) * var(--u)); bottom:calc(15.8 * var(--u) - .08em);
+}
+  .logo .letters{ fill:currentColor; }
+  .logo .rules{ fill:currentColor; }
+  .vh{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .caret{ display:inline-block; width:.06em; height:.9em; margin-left:.04em; vertical-align:-.08em; background:currentColor; }
+  /* once the typing is done, the cursor stays at the end of the last line, blinking */
+  .caret.blink{ animation:blink 1s steps(1) infinite; }
+  @keyframes blink{ 50%{ opacity:0; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="welcome">
+    <!-- their name is their logo: the letters type in one by one and the lines draw with them -->
+    <h1 data-type>Welcome, <span class="logo" data-letters="BURO HAPPOLD" data-edges="16.4,36.6,56.8,80.1,93.3,109.2,131.6,149.1,167.3,190.4,207.2,230.4"><span class="vh">Buro Happold</span><svg viewBox="0 0 230.4 51" aria-hidden="true" focusable="false"><g class="rules"><path d="M228,5.3c0,0.4-0.3,0.8-0.8,0.8H4.2c-0.4,0-0.8-0.3-0.8-0.8V4.1c0-0.4,0.3-0.8,0.8-0.8h223.1 c0.4,0,0.8,0.3,0.8,0.8V5.3z"/><path d="M228,48.4c0,0.4-0.3,0.8-0.8,0.8H4.2c-0.4,0-0.8-0.3-0.8-0.8v-1.3c0-0.4,0.3-0.8,0.8-0.8h223.1 c0.4,0,0.8,0.3,0.8,0.8V48.4z"/></g><g class="letters"><path d="M12.4,26.1c1.5,0.5,3.4,1.7,3.4,4.1c0,3-2.5,4.9-5.5,4.9H3.9c-0.3,0-0.5-0.2-0.5-0.5V17.8c0-0.3,0.2-0.5,0.5-0.5h5.9 c3,0,5.5,2.1,5.5,4.7C15.3,24.1,13.8,25.5,12.4,26.1L12.4,26.1z M9.5,24.5c1,0,1.7-0.8,1.7-1.8c0-1-0.7-1.7-1.7-1.7H7.4v3.6H9.5z M9.5,31.5c1.3,0,2-0.6,2-1.8c0-1-0.7-1.8-1.9-1.8H7.4v3.6H9.5z"/><path d="M21.5,17.8c0-0.3,0.2-0.5,0.5-0.5h3.1c0.3,0,0.5,0.2,0.5,0.5v10.6c0,1.9,1.3,2.9,3.1,2.9c1.8,0,3.2-1,3.2-2.9V17.8 c0-0.3,0.2-0.5,0.5-0.5h3.1c0.3,0,0.5,0.2,0.5,0.5v10.8c0,3.9-3.3,6.8-7.3,6.8c-4,0-7.2-2.9-7.2-6.8V17.8z"/><path d="M42.6,17.8c0-0.3,0.2-0.5,0.5-0.5h7.6c3.2,0,5.5,2.5,5.5,5.5c0,2.3-1.4,4.2-3.8,5.1l3.5,6.5c0.2,0.3,0,0.7-0.4,0.7h-3.4 c-0.2,0-0.4-0.1-0.4-0.2l-3.4-6.7h-1.8v6.5c0,0.3-0.2,0.5-0.5,0.5h-3c-0.3,0-0.5-0.2-0.5-0.5V17.8z M50.4,24.9c1,0,1.9-0.8,1.9-2 S51.4,21,50.4,21h-3.8v4H50.4z"/><path d="M70.4,17.1c5.1,0,9.1,4.1,9.1,9.2s-4.1,9.1-9.1,9.1c-5.1,0-9.1-4-9.1-9.1S65.3,17.1,70.4,17.1z M70.4,31.3 c2.8,0,5.1-2.3,5.1-5.1c0-2.8-2.3-5.1-5.1-5.1c-2.8,0-5.1,2.3-5.1,5.1C65.3,29,67.6,31.3,70.4,31.3z"/><path d="M93.3,17.8c0-0.3,0.2-0.5,0.5-0.5h3c0.3,0,0.5,0.2,0.5,0.5v6.4h7.3v-6.4c0-0.3,0.2-0.5,0.5-0.5h3c0.3,0,0.5,0.2,0.5,0.5 v16.8c0,0.3-0.2,0.5-0.5,0.5h-3c-0.3,0-0.5-0.2-0.5-0.5V28h-7.3v6.7c0,0.3-0.2,0.5-0.5,0.5h-3c-0.3,0-0.5-0.2-0.5-0.5V17.8z"/><path d="M113.9,34.5l8-17.1c0.1-0.2,0.3-0.3,0.4-0.3h0.3c0.2,0,0.4,0.1,0.4,0.3l8,17.1c0.2,0.3-0.1,0.7-0.4,0.7h-2.8 c-0.5,0-0.7-0.2-0.9-0.6l-0.9-2H119l-0.9,2c-0.1,0.3-0.4,0.6-0.9,0.6h-2.8C114,35.1,113.7,34.8,113.9,34.5z M124.3,29l-1.9-4.2h0 l-1.9,4.2H124.3z"/><path d="M136.2,17.8c0-0.3,0.2-0.5,0.5-0.5h6.1c3.4,0,5.7,2.5,5.7,5.6c0,3.1-2.3,5.7-5.7,5.7h-2.7v6c0,0.3-0.2,0.5-0.5,0.5h-3 c-0.3,0-0.5-0.2-0.5-0.5V17.8z M142.8,25c1.1,0,1.9-0.9,1.9-2c0-1.1-0.8-1.9-1.9-1.9h-2.6V25H142.8z"/><path d="M154.4,17.8c0-0.3,0.2-0.5,0.5-0.5h6.1c3.4,0,5.7,2.5,5.7,5.6c0,3.1-2.3,5.7-5.7,5.7h-2.7v6c0,0.3-0.2,0.5-0.5,0.5h-3 c-0.3,0-0.5-0.2-0.5-0.5V17.8z M160.9,25c1.1,0,1.9-0.9,1.9-2c0-1.1-0.8-1.9-1.9-1.9h-2.6V25H160.9z"/><path d="M180.7,17.1c5.1,0,9.1,4.1,9.1,9.2s-4.1,9.1-9.1,9.1c-5.1,0-9.1-4-9.1-9.1S175.6,17.1,180.7,17.1z M180.7,31.3 c2.8,0,5.1-2.3,5.1-5.1c0-2.8-2.3-5.1-5.1-5.1c-2.8,0-5.1,2.3-5.1,5.1C175.6,29,177.9,31.3,180.7,31.3z"/><path d="M196.1,17.8c0-0.3,0.2-0.5,0.5-0.5h3c0.3,0,0.5,0.2,0.5,0.5v13.6h6c0.3,0,0.5,0.2,0.5,0.5v2.8c0,0.3-0.2,0.5-0.5,0.5h-9.6 c-0.3,0-0.5-0.2-0.5-0.5V17.8z"/><path d="M212.4,17.8c0-0.3,0.2-0.5,0.5-0.5h6.2c4.9,0,8.9,4,8.9,8.9c0,4.9-4,8.9-8.9,8.9h-6.2c-0.3,0-0.5-0.2-0.5-0.5V17.8z M219,31.4c2.9,0,4.7-2.3,4.7-5.2c0-2.9-1.9-5.1-4.7-5.1h-2.7v10.3H219z"/></g></svg></span>.</h1>
+    <p class="sub" data-type>Here’s a few projects I picked out just for you.</p>
+  </section>
+
+  <section class="work" id="work">
+    <!-- EDIT: delete the projects you're not sending; reorder the rest as you like -->
+    <ul class="picks">
+      <li><a href="/#celtek" data-why="I chose this project for you because it demonstrates that I can take a project from idea to delivery on a fixed date, from booking six DJs to selling out the venue.">celtek</a></li>
+      <li><a href="/#conways-multiverse" data-why="I chose this project for you because it demonstrates that I build my own software when the tool I need doesn’t exist.">conway’s multiverse</a></li>
+      <li><a href="/#deep-fried-cinema" data-why="I chose this project for you because it demonstrates designing digital work for a physical space: a large vertical screen in a real venue.">deep fried cinema</a></li>
+      <li><a href="/#foma-website" data-why="I chose this project for you because it demonstrates that I can design and build a working digital product by hand, with no template, to the WCAG accessibility guidelines.">foma: website</a></li>
+      <li><a href="/#intelligence-vault" data-why="I chose this project for you because it demonstrates how I use data to answer a question, here from nearly 20,000 videos, instead of relying on guesswork.">intelligence vault</a></li>
+      <li><a href="/#the-value-of-artificial-ignorance" data-why="I chose this project for you because it demonstrates how I question what a technology is for before deciding how it should be used, here on an open brief from Microsoft on AI.">microsoft: the value of artificial ignorance</a></li>
+      <li><a href="/#safesteps" data-why="I chose this project for you because it demonstrates how I design technology around the staff, patients and wards that will use it, as lead UX and software designer on fall-prevention software for hospitals.">safesteps</a></li>
+    </ul>
+    <p class="more">see more at <a href="/">robfawley.com</a></p>
+  </section>
+</main>
+
+<div class="viewer" hidden><iframe title="project"></iframe></div>
+
+<script>
+// clicking a title opens that project over the page, without leaving this address.
+// The frame is the main site in picks mode (/?picks=a,b,c#a): only these projects, with ← → between them,
+// and its "close" button (or Esc, or the browser's back) brings the list back.
+(function(){
+  const links = [...document.querySelectorAll('.picks a')];
+  const ids = links.map(a => a.getAttribute('href').split('#')[1]);
+  const viewer = document.querySelector('.viewer'), frame = viewer.querySelector('iframe');
+  let loaded = false, opener = null;
+
+  frame.addEventListener('load', () => { loaded = true; });
+
+  function open(id, link){
+    opener = link;
+    if (!frame.src) frame.src = '/?picks=' + ids.join(',') + '#' + id;
+    else if (loaded) frame.contentWindow.postMessage({ picksOpen: id }, location.origin);
+    else frame.src = '/?picks=' + ids.join(',') + '#' + id;
+    viewer.hidden = false;
+    document.documentElement.classList.add('viewing');
+    history.pushState({ viewer: true }, '');
+    frame.focus();
+  }
+  function hide(){
+    if (viewer.hidden) return;
+    viewer.hidden = true;
+    document.documentElement.classList.remove('viewing');
+    if (opener) opener.focus({ preventScroll: true });
+  }
+  function close(){ if (history.state && history.state.viewer) history.back(); else hide(); }
+
+  links.forEach((a, n) => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new-tab clicks still go to the main site
+    e.preventDefault(); open(ids[n], a);
+  }));
+  addEventListener('popstate', hide);
+  addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+  addEventListener('message', e => { if (e.origin === location.origin && e.data === 'picks:close') close(); });
+})();
+</script>
+
+<script>
+// black or white: the page turns white once the projects' section reaches the middle of the screen.
+// data-cursor tells the site cursor to draw itself white while the page is black.
+(function(){
+  const work = document.getElementById('work'), root = document.documentElement;
+  let light = null;
+  function check(){
+    const now = work.getBoundingClientRect().top < innerHeight / 2;
+    if (now === light) return;
+    light = now;
+    root.classList.toggle('light', now);
+    if (now) delete root.dataset.cursor; else root.dataset.cursor = 'light';
+  }
+  addEventListener('scroll', () => requestAnimationFrame(check), { passive: true });
+  addEventListener('resize', check);
+  check();
+})();
+</script>
+
+<script>
+(function(){
+  const lines = [...document.querySelectorAll('[data-type]')];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // the text stays in the markup for screen readers and no-JS; the visible copy types in, piece by piece, so the
+  // company's name (.their) types in its own typeface
+  const texts = lines.map(el => el.textContent);
+  const pieces = lines.map((el, n) => {
+    el.setAttribute('aria-label', texts[n]);
+    const parts = [...el.childNodes].map(node => node.nodeType === 1 && node.classList.contains('logo')
+        ? { logo: node, text: node.dataset.letters }
+        : { text: node.textContent, cls: node.nodeType === 1 ? node.className : '' })
+      .filter(part => part.text);
+    el.textContent = '';
+    return parts.map(part => {
+      // a logo isn't retyped as text: it stays as it is, and its window opens a letter at a time
+      if (part.logo){
+        part.logo.setAttribute('aria-hidden', 'true');
+        part.logo.style.setProperty('--w', 0);
+        const letters = [...part.logo.querySelectorAll('.letters path')];
+        letters.forEach(l => { l.style.visibility = 'hidden'; });
+        el.append(part.logo);
+        return { span: part.logo, text: part.text, edges: part.logo.dataset.edges.split(','), letters, shown: 0 };
+      }
+      const span = document.createElement('span');
+      span.setAttribute('aria-hidden', 'true');
+      if (part.cls) span.className = part.cls;
+      el.append(span);
+      return { span, text: part.text };
+    });
+  });
+  const caret = document.createElement('span');
+  caret.className = 'caret'; caret.setAttribute('aria-hidden', 'true');
+
+  // the sequence: both lines type on black, then the page glides down to the projects, fading to white on the
+  // way. A reader who scrolls or taps first takes over the movement, and the typing carries on without it.
+  let taken = false;
+  const takeOver = () => { taken = true; };
+  ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(e => addEventListener(e, takeOver, { passive: true }));
+
+  function type(n, done){
+    const parts = pieces[n];
+    let p = 0, i = 0;
+    // the caret sits after the text typed so far, or inside a logo, at the edge of its window
+    const place = part => part.edges ? part.span.append(caret) : part.span.after(caret);
+    place(parts[0]);
+    (function key(){
+      const part = parts[p];
+      if (part.edges){
+        // a letter appears whole on its keystroke (a space only moves the lines on)
+        if (part.text[i] !== ' ') part.letters[part.shown++].style.visibility = '';
+        part.span.style.setProperty('--w', part.edges[i++]);
+      }
+      else part.span.textContent = part.text.slice(0, ++i);
+      place(part);
+      const ch = part.text[i - 1];
+      if (i >= part.text.length){ p++; i = 0; }
+      if (p >= parts.length){ done(); return; }
+      // a human rhythm: uneven keystrokes, a beat after spaces, commas and full stops
+      const pause = ch === ' ' ? 140 : (ch === ',' || ch === '.') ? 260 : 0;
+      setTimeout(key, 55 + Math.random() * 70 + pause);
+    })();
+  }
+
+  // glide the page to a point; skipped (and the next step runs straight away) once the reader has taken over
+  function glide(to, dur, done){
+    const from = scrollY, t0 = performance.now();
+    if (taken || Math.abs(to - from) < 2){ done && done(); return; }
+    const ease = t => (1 - Math.cos(Math.PI * t)) / 2;   // gentle in, gentle out
+    (function step(now){
+      if (taken){ done && done(); return; }   // a scroll or tap mid-glide stops it where it is
+      const t = Math.min(1, (now - t0) / dur);
+      scrollTo(0, from + (to - from) * ease(t));
+      if (t < 1) requestAnimationFrame(step); else done && done();
+    })(t0);
+  }
+
+  const work = () => document.getElementById('work').getBoundingClientRect().top + scrollY;
+
+  setTimeout(() => type(0, () =>
+    setTimeout(() => type(1, () => {
+      caret.classList.add('blink');
+      setTimeout(() => glide(work(), 1400), 2000);   // long enough for the cursor to blink twice
+    }), 700)
+  ), 600);
+})();
+</script>
+<script>
+  // marks the logo when it has wrapped onto its own line (it then starts at the heading's left edge)
+  (function(){
+    const logo = document.querySelector('.logo'), h1 = logo && logo.closest('h1');
+    if (!logo) return;
+    const check = () => logo.classList.toggle('own-line',
+      Math.abs(logo.getBoundingClientRect().left - h1.getBoundingClientRect().left) < 2);
+    check(); addEventListener('resize', check);
+    if (document.fonts) document.fonts.ready.then(check);
+  })();
+</script>
+<script src="/cursor.js?v=9" defer></script>
+</body>
+</html>

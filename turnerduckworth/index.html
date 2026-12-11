@@ -65,6 +65,10 @@
     font-size:calc(var(--b) * 3); line-height:calc(var(--b) * 4); letter-spacing:-.01em;
   }
   .picks a{ color:inherit; text-decoration:none; }
+  /* pointing at a project dims the rest, so it's clear which one you're on (keyboard focus does the same) */
+  .picks a{ transition:opacity .2s ease; }
+  @media (hover:hover){ .picks:has(a:hover) a:not(:hover){ opacity:.3; } }
+  .picks:has(a:focus-visible) a:not(:focus-visible){ opacity:.3; }
   .more{
     grid-column:1 / -1; grid-row:3; align-self:end; margin:0; text-align:center;
     color:#9A998F; transition:color 1.2s ease;

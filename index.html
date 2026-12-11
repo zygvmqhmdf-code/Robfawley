@@ -83,7 +83,7 @@
         {
           "@type": "Occupation",
           "name": "Software designer",
-          "description": "SafeSteps Tech, 2025. Research (including interviewing senior hospital consultants), stakeholder mapping and prototyping for fall-prevention software in NHS hospitals; clinical features specified against NICE, BGS and RCP guidance."
+          "description": "SafeSteps Tech, 2025. Research (including interviewing senior hospital consultants), stakeholder mapping and prototyping for fall-prevention software in hospitals; clinical features specified against NICE, BGS and RCP guidance."
         },
         {
           "@type": "Occupation",
@@ -291,7 +291,7 @@
             "url": "https://robfawley.com/#safesteps",
             "genre": "UX research and product design",
             "dateCreated": "2025",
-            "description": "Fall-prevention software for NHS hospitals, designed through a series of design sprints.",
+            "description": "Fall-prevention software for hospitals, designed through a series of design sprints.",
             "creator": {
               "@type": "Role",
               "roleName": "Lead UX and software designer, reporting to the CEO",
@@ -1816,7 +1816,7 @@
   <article class="view view--work project" data-view="safesteps" data-kind="work">
     <header class="project-head">
       <h1>safesteps</h1>
-      <p class="project-summary">Fall-prevention software for NHS hospitals, designed through a series of design sprints.</p>
+      <p class="project-summary">Fall-prevention software for hospitals, designed through a series of design sprints.</p>
       <p class="project-tags">UX research and product design, 2025.</p>
     </header>
     <figure class="work-hero project-hero">
@@ -2448,6 +2448,10 @@
     const textIds = picks.length ? [] : ids('#texts .index a');
     const titleOf = {};
     Array.from(document.querySelectorAll('.index a')).forEach(a => { titleOf[a.dataset.target] = a.querySelector('.t').textContent.trim(); });
+    // picks mode: a project goes by whatever name the tailored page's list gives it (so a page can shorten a title
+    // for that reader without changing it here). The frame is same-origin, so it reads the page around it
+    const pickLink = id => { try{ return parent.document.querySelector('.picks a[href="/#'+id+'"]'); }catch(e){ return null; } };
+    if(picks.length) picks.forEach(id => { const a = pickLink(id); if(a && a.textContent.trim()) titleOf[id] = a.textContent.trim(); });
     const groupOf = id => workIds.includes(id) ? workIds : (textIds.includes(id) ? textIds : null);
     const esc = s => s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 
@@ -2565,10 +2569,23 @@
         document.documentElement.classList.remove('film-theatre');
         panel.innerHTML = '';
         panel.insertAdjacentHTML('afterbegin', view.outerHTML);
-        setActive(id); setTitle(view);
         const v = panel.querySelector('.view');
+        if(v && picks.length && titleOf[id]){ const h = v.querySelector('h1'); if(h) h.textContent = titleOf[id]; }
+        setActive(id); setTitle(v);
         if(v){
           v.insertAdjacentHTML('beforeend', navFor(id));
+          // picks mode: the main copy ends with the tailored page's sentence on why this project was picked for that
+          // job (the link's data-why there), as an ordinary paragraph after the last one of the text, ahead of any
+          // link button or small print
+          if(picks.length){
+            const a = pickLink(id), why = (a && a.dataset.why) || '';
+            const body = v.querySelector('.work-body') || v.querySelector('.project-text');
+            if(why && body){
+              const p = document.createElement('p'); p.className = 'picks-why'; p.textContent = why;
+              const paras = body.querySelectorAll(':scope > p:not([class])');
+              if(paras.length) paras[paras.length - 1].after(p); else body.append(p);
+            }
+          }
           // works: ← and → either side of the title, as on Magpie's project pages
           const head = v.querySelector('.project-head');
           const g = groupOf(id);
