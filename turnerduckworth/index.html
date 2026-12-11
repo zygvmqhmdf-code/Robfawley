@@ -141,8 +141,10 @@
 
   frame.addEventListener('load', () => { loaded = true; });
 
-  function open(id, link){
-    opener = link;
+  // focus goes back to the project's link on closing only for keyboard users, who need to keep their place; after a
+  // tap or click it would just leave a focus box around the link
+  function open(id, link, byKeyboard){
+    opener = byKeyboard ? link : null;
     if (!frame.src) frame.src = '/?picks=' + ids.join(',') + '#' + id;
     else if (loaded) frame.contentWindow.postMessage({ picksOpen: id }, location.origin);
     else frame.src = '/?picks=' + ids.join(',') + '#' + id;
@@ -161,7 +163,7 @@
 
   links.forEach((a, n) => a.addEventListener('click', e => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // new-tab clicks still go to the main site
-    e.preventDefault(); open(ids[n], a);
+    e.preventDefault(); open(ids[n], a, e.detail === 0);   // detail is 0 when Enter, not a pointer, "clicked" it
   }));
   addEventListener('popstate', hide);
   addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
