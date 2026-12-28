@@ -5305,13 +5305,14 @@ let inset='';
 const insets=()=>{const c=getComputedStyle(edges);return[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(parseFloat)};
 setInterval(()=>{const n=insets().join();if(n!=inset){inset=n;fit()}},400);
 const APP=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches;if(APP)document.documentElement.classList.add('app');
-function room(coarse,q){const W=innerWidth,H=innerHeight,s=seenBox||{x:0,y:0,w:W,h:H},[a,b,c0,d]=insets(),c=APP&&W>H?0:c0;
+function room(coarse,q){const W=innerWidth,H=innerHeight,s=self==top&&{x:0,y:0,w:W,h:H}||seenBox||{x:0,y:0,w:W,h:H},[a,b,c0,d]=insets(),c=APP&&W>H?0:c0;
   const x=Math.max(s.x,d),y=Math.max(s.y,a),w=Math.min(s.x+s.w,W-b)-x;let h=Math.min(s.y+s.h,H-c,q&&q.scale<1.01?q.offsetTop+q.height:H)-y;
   // told it has the entire iPhone screen with nothing in the way: there is always a bar, so leave room for one
   if(coarse&&!APP&&/iPhone/.test(navigator.userAgent)&&!a&&!c&&!seenBox){const up=H>W,all=up?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);if(H>all-(up?50:15))h-=up?104:52}
   return{x,y,w:Math.max(200,w),h:Math.max(150,h)}}
 const phone=()=>matchMedia('(pointer:coarse)').matches;
-function full(on=true){try{const d=document;if(!phone()||!d.fullscreenEnabled||!!d.fullscreenElement==on)return;(on?d.documentElement.requestFullscreen({navigationUI:'hide'}):d.exitFullscreen()).then(()=>on&&screen.orientation?.lock?.('landscape')).catch(()=>{})}catch{}}
+let turning=0;const settle=()=>{for(const t of [0,250,700,1300])setTimeout(()=>{scrollTo(0,0);fit()},t)};document.addEventListener('fullscreenchange',()=>{turning=performance.now()+900;settle()});
+function full(on=true){try{const d=document;if(APP||performance.now()<turning||!phone()||!d.fullscreenEnabled||!!d.fullscreenElement==on)return;turning=performance.now()+1500;(on?d.documentElement.requestFullscreen({navigationUI:'hide'}):d.exitFullscreen()).then(()=>on&&screen.orientation?.lock?.('landscape')).catch(()=>{turning=0;settle()})}catch{}}
 // how many of the screen's own pixels each pixel of the drawing gets: a whole number, if one comes close enough to the view we want
 const whole=(H,want)=>{let b=0,s=9;for(const k of [Math.floor(H/want),Math.ceil(H/want)])if(k>0){const q=H/k/want,e=q<1?-Math.log(q)*1.2:Math.log(q);if(q>=.9&&q<=1.13&&e<s){s=e;b=k}}return b};
 function fit(){
@@ -5328,7 +5329,7 @@ function fit(){
   if(state=='title'){const h1=coarse&&$('#panel.title h1');cam.x=h1?-Math.round(clamp((h1.offsetLeft+h1.offsetWidth)*VH/$('#stage').offsetHeight-86,0,80)):0;cam.y=8*T-Math.round(VH*.703);p.x=clamp(VW*.27,30,66)+(save.done?6:0)+cam.x;p.y=8*T-p.h;p.inv=0}
 }
 addEventListener('resize',fit);window.visualViewport?.addEventListener('resize',fit);
-$('#full').hidden=!phone()||!document.fullscreenEnabled;$('#full').onclick=()=>{full(!document.fullscreenElement);$('#full').blur()};
+$('#full').hidden=APP||!phone()||!document.fullscreenEnabled;$('#full').onclick=()=>{full(!document.fullscreenElement);$('#full').blur()};
 let last=0,acc=0,whereL=-1;const mainEl=$('main');
 // If something breaks, nobody is left looking at a picture that has stopped. A story skips to its end. In a level it is back to the last scratching post, a second time running it is back to the start of the level, and after that it is the front door
 let slips=[],offStage=null;
