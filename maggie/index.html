@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Maggie's Unexpected Journey</title>
 <meta name="claude:search" content="A pixel art platformer game in the browser. You play Maggie, a black cat with nine lives, chasing Maduba Poke, a goblin queen who pokes everything, from a house in Malahide to Dublin Castle to rescue three stolen teddies. Along the way she learns to spit hairballs, which she needs to beat the final boss. Nine levels that each play differently: a house to wreck, a dog chase, a station to sneak through, a jolting DART train, rush hour at Pearse, a dark library at Trinity, a vintage tea bus, Temple Bar and a castle.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="/maggie/manifest.webmanifest">
 <link rel="icon" href="/maggie/icon.png">
 <link rel="apple-touch-icon" href="/maggie/icon.png">
@@ -22,6 +22,7 @@
 :root{color-scheme:light;--coral:#f2745f;--ink:#17141f;--cream:#fff0d6;--gold:#ffc83d}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
+html{overflow:hidden;overscroll-behavior:none}html,body,body *{touch-action:none!important}
 .app,.app body{background:var(--ink)!important}
 body{margin:0;background:var(--coral);color:var(--ink);font:18px/1.35 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 main{position:relative;background:var(--ink);padding:0 10px 10px;margin-top:34px}
@@ -5304,8 +5305,14 @@ const edges=document.createElement('div');edges.style.cssText='position:fixed;le
 let inset='';
 const insets=()=>{const c=getComputedStyle(edges);return[c.paddingTop,c.paddingRight,c.paddingBottom,c.paddingLeft].map(parseFloat)};
 setInterval(()=>{const n=insets().join();if(n!=inset){inset=n;fit()}},400);
+// if it is zoomed all the same: keep the size, and ask the phone to go back
+const zoomed=()=>(window.visualViewport?.scale||1)>1.01,unzoom=()=>{if(!zoomed())return;const m=document.querySelector('meta[name=viewport]'),c=m.content;m.content=c+',minimum-scale=1';setTimeout(()=>{m.content=c;scrollTo(0,0);fit()},60)};
+window.visualViewport?.addEventListener('resize',unzoom);
+for(const k of ['gesturestart','gesturechange','gestureend','dblclick'])document.addEventListener(k,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.cancelable)e.preventDefault()},{passive:false});
+let tapT=0;document.addEventListener('touchend',e=>{const n=e.timeStamp,q=n-tapT<400;tapT=n;if(!q||!e.cancelable||e.target.closest?.('button'))return;e.preventDefault();if(state=='story'&&e.changedTouches.length==1)e.target.click?.()},{passive:false});
 const APP=navigator.standalone===true||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches&&matchMedia('(pointer:coarse)').matches;if(APP)document.documentElement.classList.add('app');
-function room(coarse,q){const W=innerWidth,H=innerHeight,s=self==top&&{x:0,y:0,w:W,h:H}||seenBox||{x:0,y:0,w:W,h:H},[a,b,c0,d]=insets(),c=APP&&W>H?0:c0;
+function room(coarse,q){const D=document.documentElement,Z=zoomed(),W=Z?D.clientWidth:innerWidth,H=Z?D.clientHeight:innerHeight,s=self==top&&{x:0,y:0,w:W,h:H}||seenBox||{x:0,y:0,w:W,h:H},[a,b,c0,d]=insets(),c=APP&&W>H?0:c0;
   const x=Math.max(s.x,d),y=Math.max(s.y,a),w=Math.min(s.x+s.w,W-b)-x;let h=Math.min(s.y+s.h,H-c,q&&q.scale<1.01?q.offsetTop+q.height:H)-y;
   // told it has the entire iPhone screen with nothing in the way: there is always a bar, so leave room for one
   if(coarse&&!APP&&/iPhone/.test(navigator.userAgent)&&!a&&!c&&!seenBox){const up=H>W,all=up?Math.max(screen.width,screen.height):Math.min(screen.width,screen.height);if(H>all-(up?50:15))h-=up?104:52}
