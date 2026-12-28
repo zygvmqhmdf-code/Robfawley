@@ -1,0 +1,27 @@
+{
+ "name": "Maggie's Unexpected Journey",
+ "short_name": "Maggie",
+ "id": "/maggie/",
+ "start_url": "/maggie/",
+ "scope": "/maggie/",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#17141f",
+ "theme_color": "#17141f",
+ "icons": [
+  {
+   "src": "/maggie/icon.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "/maggie/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
