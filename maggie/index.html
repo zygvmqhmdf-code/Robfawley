@@ -2584,7 +2584,7 @@ const LEVELS=[
   ground(0,153,11);prop('barrel',8,11);put('V',8,9,'pint');prop('kegs',10,11);treats(10,8,2);shelf(13,8,5);treats(13,7,4);put('V',17,7,0);shelf(20,8,4);treats(20,7,3);put('V',23,7,0);shelf(24,5,3);put('G',25,4);
   prop('barrel',28,11);put('V',28,9,'pint');prop('kegs',30,11);put('V',30.5,8,'pint');shelf(33,8,5);treats(33,7,4);put('f',40,10);treats(40,10,3);prop('kegs',47,11);put('V',47.5,8,'pint');shelf(50,8,7);treats(51,7,5);put('V',56,7,0);treats(57,10,2);
   // the session: a pub with the band going full tilt
-  put('C',63,10);block(66,0,104,1);block(66,2,66,7);block(104,2,104,7);prop('fiddle',69,11);put('V',69.4,9,'pint');treats(70,10,2);shelf(76,8,3);treats(76,7,3);prop('fiddle',79,11);put('V',79.5,9,'pint');shelf(80,5,3);treats(81,4,1);put('W','fiddle');put('G',87,9,1);put('m',82,10);treats(83,10,2);prop('fiddle',87,11);shelf(90,8,3);treats(90,7,3);prop('fiddle',95,11);put('V',95.5,9,'pint');block(98,9,103,10);
+  put('C',63,10);block(66,0,104,1);block(66,2,66,7);block(104,2,104,3);prop('fiddle',69,11);put('V',69.4,9,'pint');treats(70,10,2);shelf(76,8,3);treats(76,7,3);prop('fiddle',79,11);put('V',79.5,9,'pint');shelf(80,5,3);treats(81,4,1);put('W','fiddle');put('G',87,9,1);put('m',82,10);treats(83,10,2);prop('fiddle',87,11);shelf(90,8,3);treats(90,7,3);prop('fiddle',95,11);put('V',95.5,9,'pint');block(98,9,103,10);
   // the jam: chips, a statue, a clockwork cat, and Merchants' Arch
   put('C',107,10);treats(109,10,2);shelf(110,8,3);shelf(113,5,4);treats(110,7,2);put('V',112,7,'chips');put('G',117,2);prop('bench',121,11);treats(121,9,3);prop('flowers',130,11);shelf(135,8,5);treats(135,7,2);put('V',137,7,'doll');put('V',139.3,7,'globe');block(149,0,152,6);
   // the bridge
@@ -3458,7 +3458,7 @@ const MODES={
       if(M.fin<42){if(M.fin>14)step(9);return}
       if(!M.st){M.st=cam.x+VW>78*T?1:2;M.x=M.st==1?M.x:Math.min(foot,cam.x+VW+22);M.y=M.st==1?6*T:F}
       if(M.st==1){step(9);if(M.x<top){M.x=Math.min(top,M.x+2);return}M.x+=.8;M.y=6*T+clamp((M.x-top)/(foot-top),0,1)*5*T;if(M.x>=foot){M.st=2;M.y=F}return}
-      const to=!low?m.x+80:C+96<95*T?C+96:m.x-30,d=to-M.x;if(Math.abs(d)>3){step(12);M.x+=clamp(d,-1.5,1.5)}else if(low&&Math.abs(p.x-M.x)<230)this.look()}
+      const to=!low?m.x+80:C+96<95*T?C+96:C-96,d=to-M.x;if(!low&&M.fin%600==420&&!toastT)hint('Back down the stairs. Ginny has come to look for the urn',150);if(Math.abs(d)>3){step(12);M.x+=clamp(d,-1.5,1.5)}else if(low&&Math.abs(p.x-M.x)<230)this.look()}
     else if(this.gaze(1)){M.stage=5;M.md=null;items.push({k:'Q',v:0,x:88*T,y:10*T,t:0},{k:'E',v:0,x:93*T,y:10*T,t:0});cp={x:80*T,y:10*T};thanks()}},
   s5(){M.ph=0;M.freeze=0;this.climb();if(M.t%26==0&&!calm)for(let i=0;i<3;i++)parts.push({x:rnd(cam.x,cam.x+VW),y:7*T,vx:rnd(-.4,.4),vy:rnd(.2,.8),l:90,c:['#ff9eb4','#ffe14d','#8fd0ee'][i],s:2});if(M.t%7==0&&M.t<260)tone(1800+rnd(0,900),.03,'square',.012,900)},
   // everybody on board, from the lap up
@@ -3517,7 +3517,7 @@ const MODES={
   spawn(){const c=cp.x/T;let s=0;this.secs.forEach(([x],i)=>{if(c>=x-3)s=i});M.s=s;M.left=M.max=this.long(s);M.cud=0;M.hug=null;M.safe=60;M.daz=0;M.front=148*T;M.fr=0;M.mus=0;M.gu=0;for(const u of M.um)u.w=by([4,9],[3,5,8,10,12],[3,5,7,9,11,13]).includes(u.i);for(const d of M.dec)d.t=0;
     const k=(kind,x,a,b,v)=>({kind,x:x*T,y:11*T,a:a*T,b:b*T,v,d:-1,st:'idle',t:hash(x,3)*90|0,w:0});
     M.tr=[...skill?[k('photo',222,221,223,1)]:[],k('grab',15,9,24,0),k('photo',27,26,28,1),k('grab',34,29,42,3),k('coo',45,40,52,2),k('dad',54,54,54,5),k('grab',58,55,62,4),
-      k('dance',72,69,75,0),k('dance',78,76,81,1),k('dance',84,82,87,3),k('dance',92,89,95,4),k('dance',98,96,101,5),
+      k('dance',72,69,75,0),k('dance',78,76,81,1),k('dance',84,82,87,3),k('dance',90.5,89.2,92,4),k('dance',93.3,92.2,94.4,5),
       k('coo',118,110,124,2),k('photo',132,131,133,3),
       ...[142,144.5,147].flatMap((x,g)=>[0,1].map(i=>({...k('mob',x+i*1.1-.4,0,0,g*2+i),g,home:(x+i*1.1-.4)*T})))]},
   gap:g=>[142.2,144.7,147.2][g]*T,
@@ -3548,10 +3548,10 @@ const MODES={
         else{if(q.t%170==0)q.d*=-1;if(q.t%170>70)go(.4);if((q.x<=q.a||q.x>=q.b))q.d=q.x<=q.a?1:-1;if(low&&ok&&n<118&&(dx*q.d>0||n<44)&&p.x+5>a-30&&p.x<b+50){q.st='saw';q.t=0;q.d=Math.sign(dx)||1}}
         if(q.st=='saw'){tone(1100,.3,'square',.04,1700);if(!M.sq){M.sq=1;say('Oh my gosh. A kitty!',110)}}}
       else if(q.st=='saw'){if(q.t>26){q.st='run';q.t=0}}
-      else if(q.st=='run'){if(n>5)q.d=Math.sign(dx);if(n>9)go(by(1.2,1.42,1.56),a-10,b+34);if(dance&&M.look<2){q.st='idle';q.t=0;return}
+      else if(q.st=='run'){if(n>5)q.d=Math.sign(dx);if(n>9)go(by(1.2,1.42,1.56),a-10,dance?b:b+34);if(dance&&M.look<2){q.st='idle';q.t=0;return}
         if(ok&&n<13&&low)return this.hugged(q);if(ok&&n>18&&n<44&&low&&feet>q.y-20&&q.t>34){q.st='dive';q.t=0;tone(600,.2,'square',.03,300);return}
         q.w=low&&ok&&p.x>a-46&&p.x<b+70?0:q.w+1;if(q.w>75){q.w=0;q.st='aww';q.t=0}}
-      else if(q.st=='dive'){if(q.t<20){go(2.7,a-20,b+44);if(ok&&n<18&&feet>q.y-15)return this.hugged(q)}else if(q.t==21)puff(q.x,q.y,7,['#fff0d6','#fff'],1.6);if(q.t>78){q.st='aww';q.t=40}}}
+      else if(q.st=='dive'){if(q.t<20){go(2.7,a-20,dance?b:b+44);if(ok&&n<18&&feet>q.y-15)return this.hugged(q)}else if(q.t==21)puff(q.x,q.y,7,['#fff0d6','#fff'],1.6);if(q.t>78){q.st='aww';q.t=40}}}
     else if(q.kind=='dance'){q.d=q.t%80<40?1:-1;go(.5);if(ok&&n<11&&feet>q.y-30&&!p.lock){p.vx=(Math.sign(dx)||1)*2.6;p.vy=-1.6;p.lock=12;tone(200,.1,'square',.05,140);if(!M.bump){M.bump=1;hint('Mind the dancing feet. Jump over them, or wait for the turn',140)}}}
     else if(q.kind=='coo'){const see=low&&ok&&n<135&&p.x>q.a-20&&p.x<q.b+20;if(see){q.st='creep';if(n>4)q.d=Math.sign(dx);go(by(.5,.62,.76));if(q.t%110==1&&!toastT)say('Pspspspspsps',70);if(q.t%22==0)tone(2600,.05,'sawtooth',.008,2300);if(n<12&&feet>q.y-34)this.hugged(q)}else q.st='idle'}
     else if(q.kind=='photo'){if(n<150)q.d=Math.sign(dx)||1;let c=q.c||0;c=c?(c+1)%400:n<125&&feet>q.y-90&&!M.safe&&!M.hug&&!M.daz?110:0;if(c==110)tone(1500,.05,'square',.03,1900);if(c==150){q.fl=10;if(n<110&&!M.hid&&!p.dead){tone(2400,.12,'triangle',.06,900);if(!M.safe&&!M.hug&&!M.daz&&dx*q.d>0&&feet>q.y-90&&p.face==-q.d){M.daz=by(115,150,180);quake(5);for(const o of M.tr)if(o.kind=='grab'&&o.st=='idle'&&!o.rest&&Math.abs(o.x-p.x)<230){o.st='saw';o.t=0;o.d=Math.sign(p.x-o.x)||1}(M.ph1?shout:warn)(M.ph1?'Flash! Now everybody has seen her':'Flash! Look away when the light goes red',130);M.ph1=1}}}if(q.fl)q.fl--;q.c=c}
@@ -4081,7 +4081,7 @@ function thanks(){const n=M.saved,c=p.x+5,G=M.x,m=(c+G)/2,S={look:m+clamp(M.u.m.
    {...S,by:GIN,face:['ginny','happy'],at:x,text:'A black one, too. Ah, Maggie. I\'d say she hasn\'t moved off that bed all day.'},
    {...S,face:['maggie','flat'],at:[c,164],text:'Maggie would like a hand on her head. Just for a minute. But...'},
    {...B,gin:2,look:89*T,...(c<78*T&&{cat:null}),go(){M.x=Math.min(M.x,85*T)},who:[[SACK,91.6*T,176,0,86.8*T,176,30],[MINI,91.6*T,164,0,86.8*T,164,30],[MADUBA,94*T,176,0,89.4*T,176,30]],by:MAD,voice:'maduba',tune:'queen',text:'This bus only goes in CIRCLES! Off! Off! I hear music. At last, somebody\'s expecting me!'},
-   {...B,back:t=>{if(!calm&&t>16&&M.bk!=t){M.bk=t;M.up=M.up||1;MODES.statues.climb()}},look:c>83*T?85*T:S.look,face:['maggie','fierce'],at:[B.cat[0],164],text:'They are getting off at Temple Bar. Bye, Ginny. Thank you for the tea.',tune:'home'}],()=>{M.up=M.up||1;$('#boss').hidden=true})}
+   {...B,back:t=>{if(!calm&&t>16&&M.bk!=t){M.bk=t;M.up=M.up||1;MODES.statues.climb()}},look:c>83*T?85*T:S.look,face:['maggie','fierce'],at:[B.cat[0],164],text:'They are getting off at Temple Bar. Bye, Ginny. Thank you for the tea.',tune:'home'}],()=>{if(p.x+5>83*T){p.x=81*T-5;p.face=1}M.up=M.up||1;$('#boss').hidden=true})}
 // the photographers: how far from her, who, and which way round. Then every picture they take: when, and whose. Never more than three flashes a second
 const PAPS=[[-74,4],[-46,0],[78,1,1],[104,2,1]],SNAPS=[[10,2],[32,1],[54,3],[76,0],[98,2]],
  shutter=(v=1)=>{tone(3000,.03,'square',.045*v,1900);tone(1700,.04,'square',.045*v,1000,.055)},
